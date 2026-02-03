@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Metal Preference</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="quiz-page">
+
+    <div class="quiz-container">
+        <nav class="back-nav">
+            <a href="question2.html" class="back-link">
+                <span class="arrow">←</span> <span>Back</span>
+            </a>
+        </nav>
+
+        <div class="progress-wrapper">
+            <div class="progress-bar" style="width: 60%;"></div>
+            <span class="step-label">Step 3 of 5</span>
+        </div>
+
+        <header class="quiz-intro">
+            <h2 class="question-title">Which metal do you prefer?</h2>
+            <p class="question-desc">Select a tone that complements your skin or existing collection.</p>
+        </header>
+
+        <div class="selection-grid">
+          <button class="visual-card" onclick="navigateToNext()">
+    <div class="metal-swatch gold"></div>
+    <span class="card-text">Yellow Gold</span>
+</button>
+
+<button class="visual-card" onclick="navigateToNext()">
+    <div class="metal-swatch silver"></div>
+    <span class="card-text">White Gold / Silver</span>
+</button>
+
+<button class="visual-card" onclick="navigateToNext()">
+    <div class="metal-swatch platinum"></div>
+    <span class="card-text">Platinum</span>
+</button>
+
+<button class="visual-card" onclick="navigateToNext()">
+    <div class="metal-swatch rose"></div>
+    <span class="card-text">Rose Gold</span>
+</button>
+
+<button class="visual-card" onclick="navigateToNext()">
+    <div class="metal-swatch empty">?</div> <span class="card-text">No preference / Surprise me</span>
+</button>
+        </div>
+
+        <footer class="quiz-controls">
+            <button class="skip-button" onclick="navigateToNext()">Skip this step</button>
+        </footer>
+    </div>
+
+    <script>
+        function navigateToNext() {
+            window.location.href = "question4.html";
+        }
+    </script>
+</body>
+</html>

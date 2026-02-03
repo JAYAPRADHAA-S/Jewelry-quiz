@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Stone Preference</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="quiz-page">
+
+    <div class="quiz-container">
+        <nav class="back-nav">
+            <a href="question4.html" class="back-link">
+                
+                <span class="arrow">←</span> <span>Back</span>
+            </a>
+        </nav>
+
+        <div class="progress-wrapper">
+            <div class="progress-bar" style="width: 100%;"></div>
+            <span class="step-label">Step 5 of 5</span>
+        </div>
+
+        <header class="quiz-intro">
+            <h2 class="question-title">Choose your center stone</h2>
+            <p class="question-desc">Select the type of brilliance that catches your eye.</p>
+        </header>
+
+        <div class="selection-grid">
+            <button class="visual-card" onclick="finishQuiz()">
+                <span class="card-icon">💎</span>
+                <span class="card-text">Classic Diamond</span>
+            </button>
+
+            <button class="visual-card" onclick="finishQuiz()">
+                <span class="card-icon">🌈</span>
+                <span class="card-text">Colored Gemstone</span>
+            </button>
+
+            <button class="visual-card" onclick="finishQuiz()">
+                <span class="card-icon">💍</span>
+                <span class="card-text">Metal Only (No Stone)</span>
+            </button>
+
+            <button class="visual-card no-pref" onclick="finishQuiz()">
+                <span class="card-icon">❓</span>
+                <span class="card-text">I'm not sure yet</span>
+            </button>
+        </div>
+
+        <footer class="quiz-controls">
+            <button class="skip-button" onclick="finishQuiz()">Skip to results</button>
+        </footer>
+    </div>
+
+    <script>
+        function finishQuiz() {
+            // Reassuring transition to the loading/results screen
+            window.location.href = "processing.html";
+        }
+    </script>
+</body>
+</html>

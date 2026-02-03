@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Budget Range</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="quiz-page">
+
+    <div class="quiz-container">
+        <nav class="back-nav">
+            <a href="question3.html" class="back-link">
+                <span class="arrow">←</span> <span>Back</span>
+            </a>
+        </nav>
+
+        <div class="progress-wrapper">
+            <div class="progress-bar" style="width: 80%;"></div>
+            <span class="step-label">Step 4 of 5</span>
+        </div>
+
+        <header class="quiz-intro">
+            <h2 class="question-title">What is your budget range?</h2>
+            <p class="question-desc">This helps us find high-quality pieces within your comfortable reach.</p>
+        </header>
+
+        <div class="selection-grid">
+            <button class="visual-card" onclick="navigateToNext()">
+                <span class="card-text">Under $500</span>
+            </button>
+
+            <button class="visual-card" onclick="navigateToNext()">
+                <span class="card-text">$500 - $1,500</span>
+            </button>
+
+            <button class="visual-card" onclick="navigateToNext()">
+                <span class="card-text">$1,500 - $5,000</span>
+            </button>
+
+            <button class="visual-card" onclick="navigateToNext()">
+                <span class="card-text">$5,000 +</span>
+            </button>
+        </div>
+
+        <footer class="quiz-controls">
+            <button class="skip-button" onclick="navigateToNext()">Skip this step</button>
+        </footer>
+    </div>
+
+    <script>
+        function navigateToNext() {
+            // Navigates to the final question: Timeline
+            window.location.href = "question5.html";
+        }
+    </script>
+</body>
+</html>

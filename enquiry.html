@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquiry - Jewelry Consultant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="quiz-page">
+
+    <div class="quiz-container">
+        <nav class="back-nav" id="enquiryBackNav">
+            <a href="details.html" class="back-link">
+                <span class="arrow">←</span> <span>Back</span>
+            </a>
+        </nav>
+
+        <div id="enquiryFormContainer">
+            <header class="quiz-intro">
+                <h2 class="question-title">Start your inquiry</h2>
+                <p class="question-desc">Please share your details. A specialist will personally review your preferences and contact you.</p>
+            </header>
+
+            <form class="selection-grid" onsubmit="showSuccess(event)">
+                <div class="input-group">
+                    <label class="step-label">Full Name</label>
+                    <input type="text" class="luxury-input" placeholder="Your Name" required>
+                </div>
+
+                <div class="input-group">
+                    <label class="step-label">Email Address</label>
+                    <input type="email" class="luxury-input" placeholder="email@example.com" required>
+                </div>
+
+                <div class="input-group" style="margin-top: 20px;">
+                    <button type="submit" class="primary-cta">Send My Enquiry</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="successState" class="success-container" style="display: none;">
+            <div class="loader-wrapper">
+                <div class="shimmer-circle">✨</div>
+            </div>
+            <h2 class="elegant-heading">Request Sent</h2>
+            <p class="question-desc">Thank you for your trust. We are processing your request and our team will get back to you shortly with a personalized proposal.</p>
+            
+            <div style="margin-top: 30px;">
+                <button class="secondary-btn" onclick="window.location.href='index.html'">Return to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSuccess(event) {
+            // 1. Prevent the page from actually reloading
+            event.preventDefault(); 
+            
+            // 2. Hide the form and back button
+            document.getElementById('enquiryFormContainer').style.display = 'none';
+            document.getElementById('enquiryBackNav').style.display = 'none';
+            
+            // 3. Show the success message
+            document.getElementById('successState').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

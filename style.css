@@ -1,0 +1,555 @@
+/* =========================================
+   0. GLOBAL VARIABLES & RESET
+   ========================================= */
+   /* =========================================
+   // INDEX.HTML (ENTRY POINT) STYLES
+   ========================================= */
+
+.hero-container {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #fdfaf5 0%, #e8e2d6 100%); /* Calm color palette [cite: 74] */
+    text-align: center;
+    overflow: hidden;
+}
+
+.content-card {
+    position: relative;
+    z-index: 10;
+    max-width: 400px;
+    padding: 40px 30px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    animation: fadeInUp 1s ease-out; /* Smooth transition [cite: 78] */
+}
+
+.elegant-heading {
+    font-size: 2.2rem;
+    font-weight: 400;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.primary-cta {
+    background: var(--deep-charcoal);
+    color: white;
+    padding: 18px 45px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    letter-spacing: 1px;
+}
+
+.primary-cta:hover {
+    background: var(--primary-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+}
+
+/* Animations for "Premium" feel [cite: 73] */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.floating-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--primary-gold);
+    opacity: 0.1;
+}
+.circle-1 { width: 300px; height: 300px; top: -100px; right: -50px; }
+.circle-2 { width: 150px; height: 150px; bottom: 50px; left: -30px; }
+:root {
+    --primary-gold: #c5a059;
+    --soft-cream: #fdfaf5;
+    --deep-charcoal: #2c2c2c;
+    --border-color: #e8e2d6;
+    --text-muted: #666;
+    --white: #ffffff;
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--soft-cream);
+    font-family: 'Playfair Display', serif; /* Premium serif for high-value feel [cite: 73] */
+    color: var(--deep-charcoal);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-y: auto; /* Ensures scrolling works on smaller screens */
+}
+
+/* =========================================
+   1. QUIZ SHARED LAYOUT COMPONENTS
+   ========================================= */
+.quiz-container {
+    width: 100%;
+    max-width: 450px; /* Mobile-first mandatory [cite: 70, 71] */
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.progress-wrapper {
+    margin-bottom: 40px;
+}
+
+.progress-bar {
+    height: 3px;
+    background-color: var(--primary-gold);
+    border-radius: 2px;
+    margin-bottom: 12px;
+    transition: width 0.6s ease;
+}
+
+.step-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+}
+
+/* Back Navigation Styling */
+.back-nav {
+    margin-bottom: 24px;
+    display: flex;
+}
+
+.back-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.back-link:hover { color: var(--primary-gold); }
+.back-link:hover .arrow { transform: translateX(-5px); }
+
+/* =========================================
+   2. QUESTION 1: OCCASION
+   ========================================= */
+.selection-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.visual-card {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    padding: 20px 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Aligned for professional look */
+    gap: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    text-align: left;
+}
+
+.visual-card:hover {
+    border-color: var(--primary-gold);
+    background-color: #fffcf9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================
+   3. QUESTION 2: STYLE PREFERENCE (Image Grid)
+   ========================================= */
+.image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2x2 grid for mobile */
+    gap: 16px;
+}
+
+.style-card {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-image {
+    width: 100%;
+    height: 140px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+.card-info { padding: 15px; text-align: center; }
+
+/* =========================================
+   4. QUESTION 3: METAL PREFERENCE (Aligned Row Fix)
+   ========================================= */
+.metal-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0; /* Prevents circles from squishing */
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Metal Color Gradients */
+.gold { background: linear-gradient(135deg, #dfbc6d, #b99331); }
+.silver { background: linear-gradient(135deg, #e3e3e3, #b5b5b5); }
+.platinum { background: linear-gradient(135deg, #f0f0f0, #d1d1d1); }
+.rose { background: linear-gradient(135deg, #e4b2a3, #c58e7f); }
+
+/* No Preference specific alignment */
+.no-pref {
+    border-style: dashed;
+    justify-content: flex-start; /* Changed from center to match others */
+}
+
+/* =========================================
+   5. QUESTION 4: BUDGET RANGE
+   ========================================= */
+/* Budget cards use the .visual-card class but center the text */
+.budget-card {
+    justify-content: center; /* Specifically centered for budget text */
+    text-align: center;
+    font-weight: 500;
+}
+
+/* =========================================
+   6. QUIZ CONTROLS (Skip / Footer)
+   ========================================= */
+.quiz-controls {
+    margin-top: 32px;
+    text-align: center;
+}
+
+.skip-button {
+    background: none;
+    border: none;
+    color: var(--primary-gold);
+    text-decoration: underline;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    padding: 10px;
+}
+/* =========================================
+   // QUESTION 5: STONE PREFERENCE
+   ========================================= */
+
+/* Uses the same .selection-grid and .visual-card from earlier */
+
+.visual-card .card-icon {
+    font-size: 1.5rem;
+    width: 32px; /* Matches the width of the metal swatches for alignment */
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Selected state for stones (Premium interaction) */
+.visual-card:active {
+    background-color: var(--soft-cream);
+    border-color: var(--primary-gold);
+    transform: scale(0.98);
+}
+
+/* Step 5 Progress Color - Encouraging completion */
+.progress-bar[style="width: 100%;"] {
+    background-color: #4CAF50; /* Subtle green to signal completion */
+}
+/* =========================================
+   // PROCESSING / LOADING SCREEN
+   ========================================= */
+
+/* Centering the entire container for the loading state */
+.quiz-container.centered {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 80vh;
+}
+
+.loader-wrapper {
+    position: relative;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Soft shimmer effect */
+.shimmer-circle {
+    width: 80px;
+    height: 80px;
+    background: var(--white);
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba(197, 160, 89, 0.1);
+    background: linear-gradient(
+        to right, 
+        #ffffff 0%, 
+        #fdfaf5 50%, 
+        #ffffff 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+}
+
+/* Gentle pulse ring */
+.pulse-ring {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--primary-gold);
+    border-radius: 50%;
+    animation: pulse 2.5s infinite ease-out;
+}
+
+/* Loading Dots Animation */
+.loading-dots {
+    margin-top: 20px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.loading-dots span {
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary-gold);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: dotPulse 1.5s infinite;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* Animations */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes dotPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+/* =========================================
+   // RESULTS SCREEN
+   ========================================= */
+
+.results-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.results-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.product-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    transition: var(--transition);
+}
+
+.match-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--primary-gold);
+    color: white;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 40px;
+    z-index: 5;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-image {
+    width: 100%;
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+}
+
+.product-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.product-price {
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+/* Secondary Button for "Retake Quiz" */
+.secondary-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    padding: 12px 24px;
+    border-radius: 5px;
+    color: var(--text-muted);
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Desktop Adjustment */
+@media (min-width: 768px) {
+    .results-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+/* =========================================
+   // PRODUCT DETAILS PAGE
+   ========================================= */
+
+.details-image {
+    width: 100%;
+    height: 350px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.details-header {
+    margin-bottom: 20px;
+}
+
+.product-price-large {
+    font-size: 1.5rem;
+    color: var(--primary-gold);
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.specs-container {
+    margin: 32px 0;
+    padding: 24px;
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.specs-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.specs-list {
+    list-style: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.specs-list li {
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.details-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+/* =========================================
+   // ENQUIRY PAGE STYLES
+   ========================================= */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.luxury-input {
+    width: 100%;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: var(--transition);
+    outline: none;
+}
+
+.luxury-input:focus {
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.1);
+}
+
+textarea.luxury-input {
+    resize: none;
+}
+
+.success-container {
+    text-align: center;
+    padding: 40px 0;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Fix for Select dropdown appearance */
+select.luxury-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23666' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: calc(100% - 16px) center;
+}

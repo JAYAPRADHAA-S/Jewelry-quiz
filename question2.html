@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Style Preference</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="quiz-page">
+
+    <div class="quiz-container">
+        <nav class="back-nav">
+            <a href="question1.html" class="back-link">
+                <span class="arrow">←</span> 
+                <span>Back</span>
+            </a>
+        </nav>
+
+        <div class="progress-wrapper">
+            <div class="progress-bar" style="width: 40%;"></div>
+            <span class="step-label">Step 2 of 5</span>
+        </div>
+
+        <header class="quiz-intro">
+            <h2 class="question-title">Which style speaks to you?</h2>
+            <p class="question-desc">Select the aesthetic that best matches your personality.</p>
+        </header>
+
+        <div class="image-grid">
+            <button class="style-card" onclick="selectStyle(this)">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="card-info">
+                    <span class="card-text">Classic</span>
+                </div>
+            </button>
+
+            <button class="style-card" onclick="selectStyle(this)">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="card-info">
+                    <span class="card-text">Modern</span>
+                </div>
+            </button>
+
+            <button class="style-card" onclick="selectStyle(this)">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="card-info">
+                    <span class="card-text">Minimal</span>
+                </div>
+            </button>
+
+            <button class="style-card" onclick="selectStyle(this)">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=400&q=80')"></div>
+                <div class="card-info">
+                    <span class="card-text">Bold</span>
+                </div>
+            </button>
+        </div>
+
+        <footer class="quiz-controls">
+            <button class="skip-button" onclick="window.location.href='question3.html'">I like multiple styles</button>
+        </footer>
+    </div>
+
+    <script>
+        function selectStyle(element) {
+            // Remove 'selected' class from all cards
+            document.querySelectorAll('.style-card').forEach(card => card.classList.remove('selected'));
+            // Add 'selected' to clicked card
+            element.classList.add('selected');
+            
+            // Reassuring transition to next page
+            setTimeout(() => {
+                window.location.href = "question3.html"; 
+            }, 600);
+        }
+    </script>
+</body>
+</html>

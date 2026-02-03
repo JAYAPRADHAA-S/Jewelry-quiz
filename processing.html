@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finding Your Match</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading-page">
+
+    <div class="quiz-container centered">
+        <div class="loader-wrapper">
+            <div class="shimmer-circle"></div>
+            <div class="pulse-ring"></div>
+        </div>
+
+        <header class="loading-content">
+            <h2 class="elegant-heading">Finding your perfect match…</h2>
+            <p class="reassuring-subtitle">Based on your preferences, our consultant is selecting pieces just for you.</p>
+        </header>
+
+        <div class="loading-dots">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <script>
+        // Simulate "processing" time to build anticipation
+        setTimeout(() => {
+            window.location.href = "results.html"; 
+        }, 3500);
+    </script>
+</body>
+</html>
